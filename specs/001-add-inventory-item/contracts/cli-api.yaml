@@ -1,0 +1,126 @@
+openapi: 3.0.3
+info:
+  title: Home Inventory CLI API
+  version: 1.0.0
+  description: CLI interface contracts for home inventory management
+
+paths:
+  /inventory/add:
+    post:
+      summary: Add a new inventory item
+      description: Adds a new item to the home inventory with validation
+      operationId: addInventoryItem
+      parameters:
+        - name: name
+          in: query
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            description: Unique name for the inventory item
+        - name: description
+          in: query
+          required: false
+          schema:
+            type: string
+            description: Optional description of the item
+        - name: quantity
+          in: query
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+            description: Quantity of items (must be positive integer)
+      responses:
+        '200':
+          description: Item successfully added
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: "Item 'Laptop' added successfully"
+                  item:
+                    $ref: '#/components/schemas/InventoryItem'
+            text/plain:
+              schema:
+                type: string
+                example: "Item 'Laptop' added successfully"
+        '400':
+          description: Invalid input parameters
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+            text/plain:
+              schema:
+                type: string
+                example: "Error: name cannot be empty"
+        '409':
+          description: Item with this name already exists
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+            text/plain:
+              schema:
+                type: string
+                example: "Error: Item 'Laptop' already exists"
+
+components:
+  schemas:
+    InventoryItem:
+      type: object
+      required:
+        - id
+        - name
+        - quantity
+        - created_at
+        - updated_at
+      properties:
+        id:
+          type: integer
+          description: Auto-generated unique identifier
+          example: 1
+        name:
+          type: string
+          description: Unique item name
+          example: "Laptop"
+        description:
+          type: string
+          description: Item description
+          example: "Dell XPS 13 laptop"
+        quantity:
+          type: integer
+          minimum: 1
+          description: Number of items
+          example: 1
+        created_at:
+          type: string
+          format: date-time
+          description: Creation timestamp
+          example: "2025-10-25T10:30:00Z"
+        updated_at:
+          type: string
+          format: date-time
+          description: Last update timestamp
+          example: "2025-10-25T10:30:00Z"
+
+    ErrorResponse:
+      type: object
+      required:
+        - success
+        - error
+      properties:
+        success:
+          type: boolean
+          example: false
+        error:
+          type: string
+          description: Error message describing the issue
+          example: "Validation failed: quantity must be positive"

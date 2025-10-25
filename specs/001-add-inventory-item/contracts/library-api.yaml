@@ -1,0 +1,116 @@
+openapi: 3.0.3
+info:
+  title: Home Inventory Library API
+  version: 1.0.0
+  description: Internal library contracts for home inventory management
+
+paths:
+  /inventory/service/add:
+    post:
+      summary: Add inventory item via service layer
+      description: Internal service method to add items with business logic validation
+      operationId: addInventoryItemService
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddItemRequest'
+      responses:
+        '200':
+          description: Item added successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryItem'
+        '400':
+          description: Business rule violation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessError'
+        '500':
+          description: Storage or system error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SystemError'
+
+components:
+  schemas:
+    AddItemRequest:
+      type: object
+      required:
+        - name
+        - quantity
+      properties:
+        name:
+          type: string
+          minLength: 1
+          description: Item name (must be unique)
+        description:
+          type: string
+          description: Optional item description
+        quantity:
+          type: integer
+          minimum: 1
+          description: Item quantity
+
+    InventoryItem:
+      type: object
+      required:
+        - id
+        - name
+        - quantity
+        - created_at
+        - updated_at
+      properties:
+        id:
+          type: integer
+          description: Unique identifier
+        name:
+          type: string
+          description: Item name
+        description:
+          type: string
+          description: Item description
+        quantity:
+          type: integer
+          minimum: 1
+          description: Item quantity
+        created_at:
+          type: string
+          format: date-time
+          description: Creation timestamp
+        updated_at:
+          type: string
+          format: date-time
+          description: Last update timestamp
+
+    BusinessError:
+      type: object
+      required:
+        - type
+        - message
+      properties:
+        type:
+          type: string
+          enum: [VALIDATION_ERROR, DUPLICATE_ERROR]
+          description: Error classification
+        message:
+          type: string
+          description: Human-readable error message
+
+    SystemError:
+      type: object
+      required:
+        - type
+        - message
+      properties:
+        type:
+          type: string
+          enum: [STORAGE_ERROR, CONNECTION_ERROR]
+          description: System error type
+        message:
+          type: string
+          description: Technical error details
