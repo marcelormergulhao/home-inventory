@@ -23,10 +23,8 @@ class TestValidationErrorsContract:
 
             # Should fail with validation error
             assert result.returncode != 0
-            # Should contain error message as per contract - checking for validation error
-            assert (("invalid input" in result.stderr.lower()) or
-                    ("validation error" in result.stderr.lower()) or
-                    ("error:" in result.stderr.lower() and "check your parameters" in result.stderr.lower()))
+            # Should contain specific error message for empty name
+            assert "item name cannot be empty" in result.stderr.lower()
 
     def test_negative_quantity_error_contract(self):
         """Test error response for negative quantity matches contract."""
@@ -43,10 +41,8 @@ class TestValidationErrorsContract:
 
             # Should fail with validation error
             assert result.returncode != 0
-            # Should contain error message about quantity
-            assert (("invalid input" in result.stderr.lower()) or
-                    ("validation error" in result.stderr.lower()) or
-                    ("error:" in result.stderr.lower() and "check your parameters" in result.stderr.lower()))
+            # Should contain specific error message for quantity
+            assert "quantity must be a positive number greater than zero" in result.stderr.lower()
 
     def test_zero_quantity_error_contract(self):
         """Test error response for zero quantity matches contract."""
@@ -63,10 +59,8 @@ class TestValidationErrorsContract:
 
             # Should fail with validation error
             assert result.returncode != 0
-            # Should contain error message about quantity
-            assert (("invalid input" in result.stderr.lower()) or
-                    ("validation error" in result.stderr.lower()) or
-                    ("error:" in result.stderr.lower() and "check your parameters" in result.stderr.lower()))
+            # Should contain specific error message for quantity
+            assert "quantity must be a positive number greater than zero" in result.stderr.lower()
 
     def test_duplicate_name_error_contract(self):
         """Test error response for duplicate name matches contract."""

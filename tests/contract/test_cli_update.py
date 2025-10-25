@@ -15,7 +15,7 @@ class TestCLIUpdateContract:
 
             # First add an item
             add_result = subprocess.run([
-                "python", "-m", "home_inventory.cli.__init__",
+                "python", "-m", "home_inventory.cli",
                 "--db-path", str(db_path),
                 "add",
                 "--name", "Laptop",
@@ -27,7 +27,7 @@ class TestCLIUpdateContract:
 
             # Now update it
             result = subprocess.run([
-                "python", "-m", "home_inventory.cli.__init__",
+                "python", "-m", "home_inventory.cli",
                 "--db-path", str(db_path),
                 "update",
                 "--name", "Laptop",
@@ -46,7 +46,7 @@ class TestCLIUpdateContract:
 
             # First add an item
             add_result = subprocess.run([
-                "python", "-m", "home_inventory.cli.__init__",
+                "python", "-m", "home_inventory.cli",
                 "--db-path", str(db_path),
                 "add",
                 "--name", "Hammer",
@@ -57,7 +57,7 @@ class TestCLIUpdateContract:
 
             # Update quantity only
             result = subprocess.run([
-                "python", "-m", "home_inventory.cli.__init__",
+                "python", "-m", "home_inventory.cli",
                 "--db-path", str(db_path),
                 "update",
                 "--name", "Hammer",
@@ -73,7 +73,7 @@ class TestCLIUpdateContract:
             db_path = Path(temp_dir) / "test.db"
 
             result = subprocess.run([
-                "python", "-m", "home_inventory.cli.__init__",
+                "python", "-m", "home_inventory.cli",
                 "--db-path", str(db_path),
                 "update",
                 "--name", "NonExistent",
@@ -93,7 +93,7 @@ class TestCLIUpdateContract:
 
             # First add an item
             add_result = subprocess.run([
-                "python", "-m", "home_inventory.cli.__init__",
+                "python", "-m", "home_inventory.cli",
                 "--db-path", str(db_path),
                 "add",
                 "--name", "Laptop",
@@ -104,7 +104,7 @@ class TestCLIUpdateContract:
 
             # Try invalid quantity
             result = subprocess.run([
-                "python", "-m", "home_inventory.cli.__init__",
+                "python", "-m", "home_inventory.cli",
                 "--db-path", str(db_path),
                 "update",
                 "--name", "Laptop",
@@ -121,7 +121,7 @@ class TestCLIUpdateContract:
 
             # First add an item
             add_result = subprocess.run([
-                "python", "-m", "home_inventory.cli.__init__",
+                "python", "-m", "home_inventory.cli",
                 "--db-path", str(db_path),
                 "add",
                 "--name", "Laptop",
@@ -132,7 +132,7 @@ class TestCLIUpdateContract:
 
             # Try empty name
             result = subprocess.run([
-                "python", "-m", "home_inventory.cli.__init__",
+                "python", "-m", "home_inventory.cli",
                 "--db-path", str(db_path),
                 "update",
                 "--name", "",
@@ -145,7 +145,7 @@ class TestCLIUpdateContract:
     def test_cli_update_help_contract(self):
         """Test CLI update help displays correctly."""
         result = subprocess.run([
-            "python", "-m", "home_inventory.cli.__init__", "update", "--help"
+            "python", "-m", "home_inventory.cli", "update", "--help"
         ], capture_output=True, text=True, cwd="src")
 
         assert result.returncode == 0

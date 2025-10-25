@@ -15,7 +15,7 @@ class TestCLIAddContract:
 
             # Run CLI command
             result = subprocess.run([
-                "python", "-m", "home_inventory.cli.__init__",
+                "python", "-m", "home_inventory.cli",
                 "--db-path", str(db_path),
                 "add",
                 "--name", "Laptop",
@@ -36,7 +36,7 @@ class TestCLIAddContract:
             db_path = Path(temp_dir) / "test.db"
 
             result = subprocess.run([
-                "python", "-m", "home_inventory.cli.__init__",
+                "python", "-m", "home_inventory.cli",
                 "--db-path", str(db_path),
                 "add",
                 "--name", "Hammer",
@@ -53,7 +53,7 @@ class TestCLIAddContract:
 
             # Add first item
             result1 = subprocess.run([
-                "python", "-m", "home_inventory.cli.__init__",
+                "python", "-m", "home_inventory.cli",
                 "--db-path", str(db_path),
                 "add",
                 "--name", "Laptop",
@@ -64,7 +64,7 @@ class TestCLIAddContract:
 
             # Try to add duplicate
             result2 = subprocess.run([
-                "python", "-m", "home_inventory.cli.__init__",
+                "python", "-m", "home_inventory.cli",
                 "--db-path", str(db_path),
                 "add",
                 "--name", "Laptop",
@@ -80,7 +80,7 @@ class TestCLIAddContract:
             db_path = Path(temp_dir) / "test.db"
 
             result = subprocess.run([
-                "python", "-m", "home_inventory.cli.__init__",
+                "python", "-m", "home_inventory.cli",
                 "--db-path", str(db_path),
                 "add",
                 "--name", "Laptop",
@@ -96,7 +96,7 @@ class TestCLIAddContract:
             db_path = Path(temp_dir) / "test.db"
 
             result = subprocess.run([
-                "python", "-m", "home_inventory.cli.__init__",
+                "python", "-m", "home_inventory.cli",
                 "--db-path", str(db_path),
                 "add",
                 "--name", "",
@@ -109,7 +109,7 @@ class TestCLIAddContract:
     def test_cli_help_contract(self):
         """Test CLI help displays correctly."""
         result = subprocess.run([
-            "python", "-m", "home_inventory.cli.__init__", "add", "--help"
+            "python", "-m", "home_inventory.cli", "add", "--help"
         ], capture_output=True, text=True, cwd="src")
 
         assert result.returncode == 0
