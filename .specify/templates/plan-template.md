@@ -31,7 +31,15 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+**Library-First Architecture**: Confirm feature starts as standalone library with clear purpose.
+
+**Test-First Development**: Ensure TDD approach is planned and will be followed.
+
+**CLI Interface**: Verify library will expose CLI functionality with text I/O protocol.
+
+**Integration Testing**: Identify critical integration points that require tests.
+
+**Observability**: Plan for structured logging, metrics, and debuggability.
 
 ## Project Structure
 

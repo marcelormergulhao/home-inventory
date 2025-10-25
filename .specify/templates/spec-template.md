@@ -85,10 +85,17 @@
 ### Functional Requirements
 
 - **FR-001**: System MUST [specific capability, e.g., "allow users to create accounts"]
-- **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]  
+- **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]
 - **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
 - **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
 - **FR-005**: System MUST [behavior, e.g., "log all security events"]
+
+**Constitution Compliance:**
+- **Library-First**: Each requirement MUST be implementable as standalone library component
+- **Test-First**: Requirements MUST include testable acceptance criteria
+- **CLI Interface**: Core functionality MUST be accessible via CLI
+- **Integration Testing**: Requirements involving data sharing or external systems MUST specify integration test coverage
+- **Observability**: Requirements MUST include logging and monitoring needs
 
 *Example of marking unclear requirements:*
 
