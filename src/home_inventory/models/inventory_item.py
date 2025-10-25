@@ -22,6 +22,8 @@ class InventoryItem(BaseModel):
         """Validate item name is not empty or whitespace-only."""
         if not v or not v.strip():
             raise ValueError("name cannot be empty or whitespace-only")
+        if len(v.strip()) > 255:
+            raise ValueError("name cannot be longer than 255 characters")
         return v.strip()
 
     @field_validator('description')
@@ -40,9 +42,9 @@ class InventoryItem(BaseModel):
 class AddItemRequest(BaseModel):
     """Request model for adding new inventory items."""
 
-    name: str = Field(..., min_length=1, description="Item name")
-    description: Optional[str] = Field(default=None, description="Optional item description")
-    quantity: int = Field(..., gt=0, description="Item quantity")
+    name: str = Field(..., min_length=1, max_length=255, description="Item name")
+    description: Optional[str] = Field(default=None, max_length=1000, description="Optional item description")
+    quantity: int = Field(..., gt=0, le=999999, description="Item quantity (1-999999)")
 
     @field_validator('name')
     @classmethod
@@ -50,6 +52,8 @@ class AddItemRequest(BaseModel):
         """Validate item name."""
         if not v or not v.strip():
             raise ValueError("name cannot be empty or whitespace-only")
+        if len(v.strip()) > 255:
+            raise ValueError("name cannot be longer than 255 characters")
         return v.strip()
 
     @field_validator('description')
@@ -57,7 +61,10 @@ class AddItemRequest(BaseModel):
     def validate_description(cls, v: Optional[str]) -> Optional[str]:
         """Validate description."""
         if v is not None:
-            return v.strip() or None
+            stripped = v.strip()
+            if len(stripped) > 1000:
+                raise ValueError("description cannot be longer than 1000 characters")
+            return stripped or None
         return v
 
 

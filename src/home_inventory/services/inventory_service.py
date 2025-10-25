@@ -7,6 +7,7 @@ from home_inventory.lib.database import ensure_database_exists, get_db_connectio
 from home_inventory.lib.errors import (
     DuplicateItemError,
     StorageError,
+    ValidationError,
     get_logger,
     log_error,
     log_operation,
@@ -41,18 +42,29 @@ class InventoryService:
             The created inventory item
 
         Raises:
+            ValidationError: If the request data is invalid
             DuplicateItemError: If an item with the same name already exists
             StorageError: If there's a database error
         """
+        # Validate request data - Pydantic handles most validation, but we add business rules
         try:
             with get_db_connection(self.db_path) as conn:
-                # Check for duplicate name
+                # Additional validation: check quantity is reasonable
+                if request.quantity > 999999:
+                    log_error(self.logger, ValidationError("Quantity too large"), {"operation": "add_item_validation", "quantity": request.quantity})
+                    raise ValidationError("Quantity cannot exceed 999,999 items")
+
+                # Early duplicate check (before hitting DB constraint)
                 cursor = conn.execute(
-                    "SELECT id FROM inventory_items WHERE name = ?",
+                    "SELECT COUNT(*) FROM inventory_items WHERE name = ?",
                     (request.name,)
                 )
-                if cursor.fetchone():
+                if cursor.fetchone()[0] > 0:
+                    log_error(self.logger, DuplicateItemError(f"Duplicate item name: {request.name}"), {"operation": "add_item", "name": request.name})
                     raise DuplicateItemError(f"Item '{request.name}' already exists")
+
+                # Log validation success
+                log_operation(self.logger, "add_item_validation", {"name": request.name, "quantity": request.quantity})
 
                 # Insert new item
                 cursor = conn.execute(

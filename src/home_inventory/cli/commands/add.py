@@ -43,11 +43,26 @@ def add(ctx: click.Context, name: str, description: str, quantity: int) -> None:
         click.echo(f"Error: {e}", err=True)
         ctx.exit(1)
     except ValidationError as e:
-        click.echo(f"Error: {e}", err=True)
+        # Provide user-friendly validation error messages
+        if "name cannot be empty" in str(e).lower():
+            click.echo("Error: Item name cannot be empty. Please provide a valid name.", err=True)
+        elif "quantity" in str(e).lower() and ("minimum" in str(e).lower() or "positive" in str(e).lower()):
+            click.echo("Error: Quantity must be a positive number greater than zero.", err=True)
+        elif "cannot exceed" in str(e).lower():
+            click.echo("Error: Quantity cannot exceed 999,999 items.", err=True)
+        elif "cannot be longer than" in str(e).lower():
+            click.echo("Error: Item name cannot be longer than 255 characters.", err=True)
+        else:
+            click.echo(f"Error: Invalid input - {e}", err=True)
         ctx.exit(1)
     except StorageError as e:
         click.echo(f"Error: Database error - {e}", err=True)
         ctx.exit(1)
     except Exception as e:
-        click.echo(f"Error: Unexpected error - {e}", err=True)
-        ctx.exit(1)
+        # This catches Pydantic validation errors that occur during request creation
+        if "validation error" in str(e).lower() or "string_too_short" in str(e) or "greater_than" in str(e):
+            click.echo("Error: Invalid input - please check your parameters and try again.", err=True)
+            ctx.exit(1)
+        else:
+            click.echo(f"Error: Unexpected error - {e}", err=True)
+            ctx.exit(1)
