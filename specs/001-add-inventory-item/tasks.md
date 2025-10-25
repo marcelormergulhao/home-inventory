@@ -99,14 +99,14 @@
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T021 [P] [US3] Contract test for update operations in tests/contract/test_cli_update.py (**Constitution: Integration Testing**)
-- [ ] T022 [P] [US3] Integration test for update functionality in tests/integration/test_update_item.py (**Constitution: Integration Testing**)
+- [x] T021 [P] [US3] Contract test for update operations in tests/contract/test_cli_update.py (**Constitution: Integration Testing**)
+- [x] T022 [P] [US3] Integration test for update functionality in tests/integration/test_update_item.py (**Constitution: Integration Testing**)
 
 ### Implementation for User Story 3
 
 - [x] T023 [US3] Add update methods to InventoryService in src/services/inventory_service.py
-- [ ] T024 [US3] Implement CLI update command in src/cli/commands/update.py
-- [ ] T025 [US3] Update InventoryItem model for proper timestamp handling on updates in src/models/inventory_item.py
+- [x] T024 [US3] Implement CLI update command in src/cli/commands/update.py
+- [x] T025 [US3] Update InventoryItem model for proper timestamp handling on updates in src/models/inventory_item.py
 - [x] T026 [US3] Add update operation logging in src/services/inventory_service.py
 
 **Checkpoint**: All user stories should now be independently functional

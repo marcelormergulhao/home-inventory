@@ -20,6 +20,11 @@ class DuplicateItemError(ValidationError):
     pass
 
 
+class ItemNotFoundError(ValidationError):
+    """Exception raised when attempting to update a non-existent item."""
+    pass
+
+
 class StorageError(HomeInventoryError):
     """Exception raised for storage-related errors."""
     pass

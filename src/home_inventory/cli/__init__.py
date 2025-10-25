@@ -6,6 +6,7 @@ from home_inventory.lib.logging import setup_logging
 
 # Import and register commands
 from .commands.add import add
+from .commands.update import update
 
 
 @click.group()
@@ -27,6 +28,7 @@ def main(ctx: click.Context, verbose: bool, db_path: str) -> None:
 
 
 main.add_command(add)
+main.add_command(update)
 
 if __name__ == '__main__':
     main()

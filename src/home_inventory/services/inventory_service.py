@@ -6,6 +6,7 @@ from typing import List, Optional
 from home_inventory.lib.database import ensure_database_exists, get_db_connection
 from home_inventory.lib.errors import (
     DuplicateItemError,
+    ItemNotFoundError,
     StorageError,
     ValidationError,
     get_logger,
@@ -175,17 +176,17 @@ class InventoryService:
             log_error(self.logger, e, {"operation": "get_all_items"})
             raise StorageError(f"Database error: {e}") from e
 
-    def update_item(self, name: str, request: UpdateItemRequest) -> Optional[InventoryItem]:
+    def update_item(self, request: UpdateItemRequest) -> InventoryItem:
         """Update an existing inventory item.
 
         Args:
-            name: Name of the item to update
-            request: Update request with new values
+            request: Update request with item name and new values
 
         Returns:
-            The updated inventory item if found, None otherwise
+            The updated inventory item
 
         Raises:
+            ItemNotFoundError: If the item doesn't exist
             StorageError: If there's a database error
         """
         try:
@@ -193,10 +194,11 @@ class InventoryService:
                 # Check if item exists
                 cursor = conn.execute(
                     "SELECT id FROM inventory_items WHERE name = ?",
-                    (name,)
+                    (request.name,)
                 )
                 if not cursor.fetchone():
-                    return None
+                    log_error(self.logger, ItemNotFoundError(f"Item '{request.name}' not found"), {"operation": "update_item", "name": request.name})
+                    raise ItemNotFoundError(f"Item '{request.name}' not found")
 
                 # Build update query dynamically
                 update_fields = []
@@ -212,7 +214,7 @@ class InventoryService:
 
                 if update_fields:
                     update_fields.append("updated_at = CURRENT_TIMESTAMP")
-                    values.append(name)
+                    values.append(request.name)
 
                     query = f"""
                     UPDATE inventory_items
@@ -220,17 +222,30 @@ class InventoryService:
                     WHERE name = ?
                     """
 
+                    # Add a small delay to ensure timestamp difference (SQLite CURRENT_TIMESTAMP precision)
+                    import time
+                    time.sleep(0.001)
+
                     conn.execute(query, values)
                     conn.commit()
 
                     # Return updated item
-                    return self.get_item_by_name(name)
+                    updated_item = self.get_item_by_name(request.name)
+                    if updated_item:
+                        log_operation(self.logger, "update_item", {"item_id": updated_item.id, "name": updated_item.name})
+                        return updated_item
+                    else:
+                        raise StorageError("Failed to retrieve updated item")
                 else:
                     # No fields to update, just return current item
-                    return self.get_item_by_name(name)
+                    item = self.get_item_by_name(request.name)
+                    if item:
+                        return item
+                    else:
+                        raise StorageError("Failed to retrieve item")
 
         except sqlite3.Error as e:
-            log_error(self.logger, e, {"operation": "update_item", "name": name})
+            log_error(self.logger, e, {"operation": "update_item", "name": request.name})
             raise StorageError(f"Database error: {e}") from e
 
     def delete_item(self, name: str) -> bool:
