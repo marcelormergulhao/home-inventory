@@ -119,21 +119,25 @@ class TestUpdateItemRequest:
     def test_valid_update_request(self):
         """Test creating a valid update request."""
         request = UpdateItemRequest(
+            name="Laptop",
             description="Updated description",
             quantity=5
         )
+        assert request.name == "Laptop"
         assert request.description == "Updated description"
         assert request.quantity == 5
 
     def test_partial_update_request(self):
         """Test creating partial update request."""
-        request = UpdateItemRequest(description="New description")
+        request = UpdateItemRequest(name="Hammer", description="New description")
+        assert request.name == "Hammer"
         assert request.description == "New description"
         assert request.quantity is None
 
     def test_empty_update_request(self):
-        """Test creating empty update request."""
-        request = UpdateItemRequest()
+        """Test creating minimal update request."""
+        request = UpdateItemRequest(name="Screwdriver")
+        assert request.name == "Screwdriver"
         assert request.description is None
         assert request.quantity is None
 
@@ -144,5 +148,5 @@ class TestUpdateItemRequest:
 
     def test_description_stripping_update(self):
         """Test that empty description in update becomes None."""
-        request = UpdateItemRequest(description="  ")
+        request = UpdateItemRequest(name="Hammer", description="  ")
         assert request.description is None

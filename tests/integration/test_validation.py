@@ -2,9 +2,11 @@
 
 import tempfile
 from pathlib import Path
+
 import pytest
+
+from home_inventory.lib.errors import DuplicateItemError
 from home_inventory.services.inventory_service import InventoryService
-from home_inventory.lib.errors import ValidationError, DuplicateItemError
 
 
 class TestValidationIntegration:

@@ -72,8 +72,8 @@ class UpdateItemRequest(BaseModel):
     """Request model for updating existing inventory items."""
 
     name: str = Field(..., min_length=1, max_length=255, description="Item name to update")
-    description: Optional[str] = Field(default=None, description="Updated item description")
-    quantity: Optional[int] = Field(default=None, gt=0, description="Updated item quantity")
+    description: Optional[str] = Field(default=None, max_length=1000, description="Updated item description")
+    quantity: Optional[int] = Field(default=None, gt=0, le=999999, description="Updated item quantity")
 
     @field_validator('name')
     @classmethod

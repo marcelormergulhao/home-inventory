@@ -117,9 +117,9 @@
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] T027 [P] Documentation updates in README.md and docstrings
-- [ ] T028 Run quickstart.md validation to ensure examples work
-- [ ] T029 Code cleanup and refactoring for consistency
+- [x] T027 [P] Documentation updates in README.md and docstrings
+- [x] T028 Run quickstart.md validation to ensure examples work
+- [x] T029 Code cleanup and refactoring for consistency
 
 ---
 
