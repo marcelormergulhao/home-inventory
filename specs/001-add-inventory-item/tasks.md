@@ -2,7 +2,6 @@
 
 **Input**: Design documents from `/specs/001-add-inventory-item/`
 **Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
-**Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
 
 **Tests**: The examples below include test tasks. Tests are MANDATORY per Constitution (Test-First Development) - all tasks must include test coverage.
 
@@ -76,17 +75,17 @@
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T015 [P] [US2] Contract test for validation error responses in tests/contract/test_validation_errors.py (**Constitution: Integration Testing**)
-- [ ] T016 [P] [US2] Integration test for invalid input handling in tests/integration/test_validation.py (**Constitution: Integration Testing**)
+- [x] T015 [P] [US2] Contract test for validation error responses in tests/contract/test_validation_errors.py (**Constitution: Integration Testing**)
+- [x] T016 [P] [US2] Integration test for invalid input handling in tests/integration/test_validation.py (**Constitution: Integration Testing**)
 
 ### Implementation for User Story 2
 
-- [ ] T017 [US2] Enhance InventoryItem model validation rules for all edge cases in src/models/inventory_item.py
-- [ ] T018 [US2] Update InventoryService error handling for validation failures in src/services/inventory_service.py
-- [ ] T019 [US2] Improve CLI error message formatting and display in src/cli/commands/add.py
-- [ ] T020 [US2] Add validation error logging in src/services/inventory_service.py
+- [x] T017 [US2] Enhance InventoryItem model validation rules for all edge cases in src/models/inventory_item.py
+- [x] T018 [US2] Update InventoryService error handling for validation failures in src/services/inventory_service.py
+- [x] T019 [US2] Improve CLI error message formatting and display in src/cli/commands/add.py
+- [x] T020 [US2] Add validation error logging in src/services/inventory_service.py
 
-**Checkpoint**: At this point, User Stories 1 AND 2 should both work independently with proper error handling
+**Checkpoint**: ✅ At this point, User Stories 1 AND 2 should both work independently with proper error handling
 
 ---
 
@@ -105,10 +104,10 @@
 
 ### Implementation for User Story 3
 
-- [ ] T023 [US3] Add update methods to InventoryService in src/services/inventory_service.py
+- [x] T023 [US3] Add update methods to InventoryService in src/services/inventory_service.py
 - [ ] T024 [US3] Implement CLI update command in src/cli/commands/update.py
 - [ ] T025 [US3] Update InventoryItem model for proper timestamp handling on updates in src/models/inventory_item.py
-- [ ] T026 [US3] Add update operation logging in src/services/inventory_service.py
+- [x] T026 [US3] Add update operation logging in src/services/inventory_service.py
 
 **Checkpoint**: All user stories should now be independently functional
 
