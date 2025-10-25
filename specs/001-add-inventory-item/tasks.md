@@ -20,9 +20,9 @@
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize Python project with click, pydantic dependencies
-- [ ] T003 [P] Configure linting and formatting tools (ruff)
+- [x] T001 Create project structure per implementation plan
+- [x] T002 Initialize Python project with click, pydantic dependencies
+- [x] T003 [P] Configure linting and formatting tools (ruff)
 
 ---
 
@@ -32,11 +32,11 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T004 Setup SQLite database schema and connection utilities in src/lib/database.py
-- [ ] T005 [P] Implement error handling and logging infrastructure in src/lib/errors.py and src/lib/logging.py (**Constitution: Observability**)
-- [ ] T006 Create base InventoryItem model with validation in src/models/inventory_item.py
-- [ ] T007 [P] Initialize pytest framework and write failing tests for core functionality in tests/unit/test_models.py (**Constitution: Test-First**)
-- [ ] T008 [P] Design library boundaries and CLI interfaces in src/cli/__init__.py (**Constitution: Library-First, CLI Interface**)
+- [x] T004 Setup SQLite database schema and connection utilities in src/lib/database.py
+- [x] T005 [P] Implement error handling and logging infrastructure in src/lib/errors.py and src/lib/logging.py (**Constitution: Observability**)
+- [x] T006 Create base InventoryItem model with validation in src/models/inventory_item.py
+- [x] T007 [P] Initialize pytest framework and write failing tests for core functionality in tests/unit/test_models.py (**Constitution: Test-First**)
+- [x] T008 [P] Design library boundaries and CLI interfaces in src/cli/__init__.py (**Constitution: Library-First, CLI Interface**)
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -52,15 +52,15 @@
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T009 [P] [US1] Contract test for CLI add endpoint in tests/contract/test_cli_add.py (**Constitution: Integration Testing**)
-- [ ] T010 [P] [US1] Integration test for CLI-to-storage add flow in tests/integration/test_add_item.py (**Constitution: Integration Testing**)
+- [x] T009 [P] [US1] Contract test for CLI add endpoint in tests/contract/test_cli_add.py (**Constitution: Integration Testing**)
+- [x] T010 [P] [US1] Integration test for CLI-to-storage add flow in tests/integration/test_add_item.py (**Constitution: Integration Testing**)
 
 ### Implementation for User Story 1
 
-- [ ] T011 [P] [US1] Implement InventoryItem pydantic model with business rules in src/models/inventory_item.py
-- [ ] T012 [US1] Implement InventoryService add method in src/services/inventory_service.py
-- [ ] T013 [US1] Implement CLI add command in src/cli/commands/add.py
-- [ ] T014 [US1] Add logging for add operations in src/services/inventory_service.py
+- [x] T011 [P] [US1] Implement InventoryItem pydantic model with business rules in src/models/inventory_item.py
+- [x] T012 [US1] Implement InventoryService add method in src/services/inventory_service.py
+- [x] T013 [US1] Implement CLI add command in src/cli/commands/add.py
+- [x] T014 [US1] Add logging for add operations in src/services/inventory_service.py
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
