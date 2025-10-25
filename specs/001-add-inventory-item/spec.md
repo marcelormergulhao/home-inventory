@@ -2,8 +2,14 @@
 
 **Feature Branch**: `001-add-inventory-item`  
 **Created**: 2025-10-25  
-**Status**: Draft  
+**Status**: Draft
 **Input**: User description: "CLI-based command to insert items on the home inventory, including the item name, description and quantity"
+
+## Clarifications
+
+### Session 2025-10-25
+
+- Q: Should inventory items be uniquely identified by name, or can multiple items share the same name? → A: Require unique item names (prevent duplicates)
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -67,7 +73,7 @@ As a homeowner, I want to update existing inventory items so that I can modify q
 - **FR-003**: System MUST store added items persistently so they can be retrieved later
 - **FR-004**: System MUST provide clear error messages for invalid input
 - **FR-005**: System MUST allow updating existing items by name
-- **FR-006**: System MUST prevent duplicate item names [NEEDS CLARIFICATION: Should the system allow duplicate names or require unique names?]
+- **FR-006**: System MUST prevent duplicate item names and require unique item names for each inventory entry
 
 **Constitution Compliance:**
 - **Library-First**: Each requirement MUST be implementable as standalone library component
